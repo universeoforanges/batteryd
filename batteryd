@@ -1,5 +1,5 @@
 #!/usr/bin/env lua5.1
-local BATTERYD_VERSION = "1.1.2"
+local BATTERYD_VERSION = "1.1.3"
 
 local ldbus = require("ldbus")
 
@@ -260,11 +260,9 @@ local function on_power_device_properties_changed(properties)
 
 	-- simple fix to prevent issues when upower doesnt fire the state changed event sometimes (this sucks)
 	-- TODO: find a better way to fix this instead of basically a band-aid fix
-	local ac_event_handled = false
-
 	local function on_ac_pwr()
 		if is_ac then return end
-		is_ac = false
+		is_ac = true
 
 		if config.warn_on_state_change then
 			notify("Power source changed (AC power)", "The system's battery is now charging.", { icon = battery_icon })
@@ -317,9 +315,10 @@ local function on_power_device_properties_changed(properties)
 				notify("Power state", "The system's battery is fully charged (100%)", { icon = battery_icon })
 			end
 
-			clear_warnings()
 			if not is_ac then
+				clear_warnings()
 				os.execute(config.on_ac_power)
+				is_ac = true
 			end
 		elseif state == 5 then
 			if config.warn_on_state_change then
@@ -327,7 +326,9 @@ local function on_power_device_properties_changed(properties)
 			end
 
 			if not is_ac then
+				clear_warnings()
 				os.execute(config.on_ac_power)
+				is_ac = true
 			end
 		elseif state == 6 then
 			os.execute(config.on_dc_power)
