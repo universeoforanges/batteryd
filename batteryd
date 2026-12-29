@@ -394,8 +394,8 @@ for i, a in ipairs(arg) do
 	end
 end
 
-if not config_parsed and not (parse_conf((os.getenv("HOME") or "~") .. "/.config/batteryd/config") or parse_conf("/etc/batteryd/config") or parse_conf("./config")) then
-	print("warning: no valid config file found in ~/.config/batteryd, /etc/batteryd, or ./. falling back to default config")
+if not config_parsed and not (parse_conf((os.getenv("XDG_CONFIG_HOME") or "") .. "/batteryd/config") or parse_conf((os.getenv("HOME") or "") .. "/.config/batteryd/config") or parse_conf("/etc/batteryd/config") or parse_conf("./config")) then
+	print("warning: no valid config file found in $XDG_CONFIG_HOME/batteryd, ~/.config/batteryd, /etc/batteryd, or ./. falling back to default config")
 end
 
 local conn, conn_err = ldbus.bus.get("system")

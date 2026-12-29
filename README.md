@@ -9,9 +9,10 @@ Originally, batteryd was made for my personal use. Personally, I found it pretty
 
 ## Configuring batteryd
 batteryd will check the following directories for a file named "config" in the following order:
-1. `$HOME/.config/batteryd`
-2. `/etc/batteryd`
-3. `./`
+1. `$XDG_CONFIG_HOME/batteryd`
+2. `$HOME/.config/batteryd`
+3. `/etc/batteryd`
+4. `./`
 
 ### Default config
 ```
